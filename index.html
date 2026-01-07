@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Búsqueda del tesoro</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #141833, #06070f);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    cursor: crosshair;
+  }
+
+  .instruccion {
+    position: fixed;
+    top: 25px;
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    opacity: 0.8;
+  }
+
+  .tesoro {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #ffe9a0;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #ffe9a0;
+    animation: brillo 3s ease-in-out infinite;
+    cursor: pointer;
+  }
+
+  @keyframes brillo {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.4); opacity: 1; }
+  }
+
+  .pistas {
+    position: fixed;
+    bottom: 40px;
+    width: 100%;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .final {
+    position: fixed;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    font-size: 28px;
+    display: none;
+    line-height: 1.5;
+    animation: aparecer 3s ease;
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="instruccion">
+  Explora con calma… el tesoro aparece cuando menos lo esperas ✨
+</div>
+
+<div class="pistas" id="pistas"></div>
+
+<div class="final" id="final">
+  El verdadero tesoro nunca estuvo escondido, <br>
+  siempre fue tu sonrisa demasiada linda que tienes 💖
+</div>
+
+<!-- 🎵 Música -->
+<audio id="musica" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const pistas = [
+    "A veces",
+    "las cosas",
+    "más bonitas",
+    "se encuentran",
+    "despacio"
+  ];
+
+  let indice = 0;
+  let musicaIniciada = false;
+
+  function crearTesoro() {
+    if (indice >= pistas.length) return;
+
+    const t = document.createElement("div");
+    t.className = "tesoro";
+    t.style.left = Math.random() * 90 + "vw";
+    t.style.top = Math.random() * 80 + "vh";
+
+    t.onclick = () => {
+      if (!musicaIniciada) {
+        document.getElementById("musica").play();
+        musicaIniciada = true;
+      }
+
+      document.getElementById("pistas").innerHTML += pistas[indice] + " ";
+      indice++;
+      t.remove();
+
+      if (indice === pistas.length) {
+        setTimeout(() => {
+          document.getElementById("final").style.display = "block";
+        }, 2000);
+      }
+    };
+
+    document.body.appendChild(t);
+  }
+
+  // Tesoro aparece lentamente
+  setInterval(crearTesoro, 3500);
+</script>
+
+</body>
+</html>
